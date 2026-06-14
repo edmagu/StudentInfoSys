@@ -1,0 +1,22 @@
+-- Schema for Student Information System (database: students)
+
+CREATE TABLE IF NOT EXISTS tblStudents (
+  StuID INT AUTO_INCREMENT PRIMARY KEY,
+  FirstName VARCHAR(100) NOT NULL,
+  LastName VARCHAR(100) NOT NULL,
+  UserName VARCHAR(100) NOT NULL UNIQUE,
+  Password VARCHAR(255) NOT NULL,
+  DOB DATE NULL,
+  role_id TINYINT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS tblAudit (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  action VARCHAR(64) NOT NULL,
+  performed_by VARCHAR(100) NOT NULL,
+  target_stu_id INT NULL,
+  details TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (target_stu_id) REFERENCES tblStudents(StuID) ON DELETE SET NULL
+);
